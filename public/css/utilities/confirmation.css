@@ -406,14 +406,50 @@ article.confirmation-page {
 }
 
 @media print {
-    article.confirmation-page {
-        .confirmation-actions {
-            display: none;
-        }
+    header,
+    footer,
+    nav,
+    .confirmation-actions {
+        display: none !important;
+    }
 
-        .confirmation-header {
-            background-color: white;
-            border: 2px solid var(--clr-primary);
-        }
+    article.confirmation-page {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    article.confirmation-page .confirmation-header {
+        background-color: white;
+        border: 2px solid #333;
+        padding: var(--space-lg);
+        margin-bottom: var(--space-lg);
+        break-inside: avoid;
+    }
+
+    article.confirmation-page .confirmation-header .success-icon {
+        animation: none;
+    }
+
+    article.confirmation-page .confirmation-content .booking-details,
+    article.confirmation-page .confirmation-content .passengers-info,
+    article.confirmation-page .confirmation-content .next-steps,
+    article.confirmation-page .confirmation-content .important-info {
+        break-inside: avoid;
+    }
+
+    article.confirmation-page .confirmation-content {
+        gap: var(--space-md);
+    }
+
+    * {
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    article.confirmation-page .confirmation-content .booking-details .details-grid .detail-card,
+    article.confirmation-page .confirmation-content .passengers-info .passengers-list .passenger-info-card {
+        box-shadow: none;
     }
 }
